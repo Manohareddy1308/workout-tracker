@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrition | RoyalFit</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/nutrition.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/notifications.css">
+  <link rel="stylesheet" href="css/success.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabf5GF9WiLkG2f1tWYxwvV4yMnXqa9Zg5iO3buz">
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">
+          <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="42" width="42" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </a>
+        <nav class="nav">
+          <button class="nav-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="nutrition.html" class="active">Nutrition</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li class="auth-btn"><a href="signin.html" class="btn btn-secondary">Sign In</a></li>
+            <li class="auth-btn"><a href="signup.html" class="btn btn-primary">Sign Up</a></li>
+            <li class="user-menu-item" style="display: none;">
+              <div class="user-profile">
+                <div class="user-avatar"></div>
+                <span class="user-name"></span>
+                <div class="user-dropdown">
+                  <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                  <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                  <a href="#" id="sign-out-btn"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="nutrition-header">
+      <div class="container">
+        <div class="nutrition-header-content glass-card">
+          <h1>Nutrition <span class="accent">Tracker</span></h1>
+          <p>Track your daily meals, calories, and macronutrients to optimize your fitness results.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="nutrition-content">
+      <div class="container">
+        <div class="nutrition-grid">
+          <div class="nutrition-form glass-card">
+            <div class="form-header">
+              <h2>Log Your Meal</h2>
+              <div class="date-picker">
+                <label for="meal-date">Date:</label>
+                <input type="date" id="meal-date" name="meal-date">
+              </div>
+            </div>
+            
+            <form id="meal-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="meal-type">Meal Type</label>
+                  <select id="meal-type" name="meal-type" required>
+                    <option value="" disabled selected>Select meal type</option>
+                    <option value="breakfast">Breakfast</option>
+                    <option value="lunch">Lunch</option>
+                    <option value="dinner">Dinner</option>
+                    <option value="snack">Snack</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="meal-time">Time</label>
+                  <input type="time" id="meal-time" name="meal-time" required>
+                </div>
+              </div>
+              
+              <div class="food-items-container">
+                <h3>Food Items</h3>
+                
+                <div class="food-item" data-food-id="1">
+                  <div class="food-header">
+                    <div class="form-group">
+                      <label for="food-name-1">Food Name</label>
+                      <input type="text" id="food-name-1" name="food-name-1" placeholder="e.g., Grilled Chicken Breast" required>
+                    </div>
+                    <button type="button" class="btn btn-icon remove-food" title="Remove Food"><i class="fas fa-times"></i></button>
+                  </div>
+                  
+                  <div class="food-details">
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="serving-size-1">Serving Size</label>
+                        <input type="number" id="serving-size-1" name="serving-size-1" placeholder="e.g., 100" min="0" step="0.1" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="serving-unit-1">Unit</label>
+                        <select id="serving-unit-1" name="serving-unit-1" required>
+                          <option value="g">grams (g)</option>
+                          <option value="oz">ounces (oz)</option>
+                          <option value="ml">milliliters (ml)</option>
+                          <option value="cup">cup</option>
+                          <option value="tbsp">tablespoon</option>
+                          <option value="tsp">teaspoon</option>
+                          <option value="serving">serving</option>
+                        </select>
+                      </div>
+                    </div>
+                    
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="calories-1">Calories</label>
+                        <input type="number" id="calories-1" name="calories-1" placeholder="kcal" min="0">
+                      </div>
+                      <div class="form-group">
+                        <label for="protein-1">Protein (g)</label>
+                        <input type="number" id="protein-1" name="protein-1" placeholder="g" min="0" step="0.1">
+                      </div>
+                      <div class="form-group">
+                        <label for="carbs-1">Carbs (g)</label>
+                        <input type="number" id="carbs-1" name="carbs-1" placeholder="g" min="0" step="0.1">
+                      </div>
+                      <div class="form-group">
+                        <label for="fat-1">Fat (g)</label>
+                        <input type="number" id="fat-1" name="fat-1" placeholder="g" min="0" step="0.1">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <button type="button" class="btn btn-secondary add-food"><i class="fas fa-plus"></i> Add Food Item</button>
+              </div>
+              
+              <div class="form-group">
+                <label for="meal-notes">Notes (Optional)</label>
+                <textarea id="meal-notes" name="meal-notes" placeholder="Add any notes about this meal"></textarea>
+              </div>
+              
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Meal</button>
+                <button type="reset" class="btn btn-outline"><i class="fas fa-redo"></i> Clear Form</button>
+              </div>
+            </form>
+          </div>
+          
+          <div class="nutrition-sidebar">
+            <div class="daily-summary glass-card">
+              <h3>Today's Summary</h3>
+              <div class="macro-summary">
+                <div class="macro-item">
+                  <div class="macro-circle">
+                    <span class="macro-value">1,850</span>
+                  </div>
+                  <span class="macro-label">Calories</span>
+                </div>
+                <div class="macro-item">
+                  <div class="macro-circle protein">
+                    <span class="macro-value">120g</span>
+                  </div>
+                  <span class="macro-label">Protein</span>
+                </div>
+                <div class="macro-item">
+                  <div class="macro-circle carbs">
+                    <span class="macro-value">180g</span>
+                  </div>
+                  <span class="macro-label">Carbs</span>
+                </div>
+                <div class="macro-item">
+                  <div class="macro-circle fat">
+                    <span class="macro-value">65g</span>
+                  </div>
+                  <span class="macro-label">Fat</span>
+                </div>
+              </div>
+              <div class="macro-progress">
+                <div class="progress-item">
+                  <div class="progress-label">
+                    <span>Daily Goal</span>
+                    <span>1,850 / 2,200 kcal</span>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress" style="width: 84%"></div>
+                  </div>
+                </div>
+                <div class="progress-item">
+                  <div class="progress-label">
+                    <span>Water Intake</span>
+                    <span>1.5 / 2.5 L</span>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress" style="width: 60%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="recent-foods glass-card">
+              <h3>Recent Foods</h3>
+              <ul class="food-list">
+                <li><button type="button">Grilled Chicken Breast</button></li>
+                <li><button type="button">Brown Rice</button></li>
+                <li><button type="button">Broccoli</button></li>
+                <li><button type="button">Salmon Fillet</button></li>
+                <li><button type="button">Sweet Potato</button></li>
+                <li><button type="button">Greek Yogurt</button></li>
+                <li><button type="button">Protein Shake</button></li>
+                <li><button type="button">Avocado</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="75" width="75" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Guides</a></li>
+              <li><a href="#">Support</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Cookie Policy</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>FAQs</h4>
+            <ul>
+              <li><a href="#faq-account">Account Questions</a></li>
+              <li><a href="#faq-billing">Billing Questions</a></li>
+              <li><a href="#faq-features">Feature Questions</a></li>
+              <li><a href="#faq-support">Support Questions</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 RoyalFit. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/firebase-init.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/nutrition.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/success.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/lazy-loading.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const mealForm = document.getElementById('meal-form');
+      if (mealForm) {
+        mealForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Here you would typically save the meal data to Firebase
+          // For now, we'll just show the success message
+          showSuccessMessage('nutrition');
+          
+          // Reset the form
+          this.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workout Tracker | RoyalFit</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/tracker.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/notifications.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabf5GF9WiLkG2f1tWYxwvV4yMnXqa9Zg5iO3buz">
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">
+          <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="42" width="42" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </a>
+        <nav class="nav">
+          <button class="nav-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="tracker.html" class="active">Tracker</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li class="auth-btn"><a href="signin.html" class="btn btn-secondary">Sign In</a></li>
+            <li class="auth-btn"><a href="signup.html" class="btn btn-primary">Sign Up</a></li>
+            <li class="user-menu-item" style="display: none;">
+              <div class="user-profile">
+                <div class="user-avatar"></div>
+                <span class="user-name"></span>
+                <div class="user-dropdown">
+                  <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                  <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                  <a href="#" id="sign-out-btn"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="tracker-header">
+      <div class="container">
+        <div class="tracker-header-content glass-card">
+          <h1>Workout <span class="accent">Tracker</span></h1>
+          <p>Log your exercises, sets, reps, and weights to track your progress over time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tracker-content">
+      <div class="container">
+        <div class="tracker-grid">
+          <div class="tracker-form glass-card">
+            <div class="form-header">
+              <h2>Log Your Workout</h2>
+              <div class="date-picker">
+                <label for="workout-date">Date:</label>
+                <input type="date" id="workout-date" name="workout-date" value="2025-04-03">
+              </div>
+            </div>
+            
+            <form id="workout-form">
+              <div class="form-group">
+                <label for="workout-name">Workout Name</label>
+                <input type="text" id="workout-name" name="workout-name" placeholder="e.g., Upper Body Strength" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="workout-notes">Notes (Optional)</label>
+                <textarea id="workout-notes" name="workout-notes" placeholder="Add any notes about this workout"></textarea>
+              </div>
+              
+              <div class="exercises-container">
+                <h3>Exercises</h3>
+                
+                <div class="exercise-item" data-exercise-id="1">
+                  <div class="exercise-header">
+                    <div class="form-group">
+                      <label for="exercise-name-1">Exercise Name</label>
+                      <input type="text" id="exercise-name-1" name="exercise-name-1" placeholder="e.g., Bench Press" required>
+                    </div>
+                    <button type="button" class="btn btn-icon remove-exercise" title="Remove Exercise"><i class="fas fa-times"></i></button>
+                  </div>
+                  
+                  <div class="sets-container">
+                    <div class="set-item" data-set-id="1">
+                      <div class="set-inputs">
+                        <div class="form-group">
+                          <label for="set-1-1">Set 1</label>
+                          <input type="number" id="set-1-1" name="set-1-1" placeholder="Weight (lbs)" min="0" step="0.5">
+                        </div>
+                        <div class="form-group">
+                          <label for="reps-1-1">Reps</label>
+                          <input type="number" id="reps-1-1" name="reps-1-1" placeholder="Reps" min="0">
+                        </div>
+                        <button type="button" class="btn btn-icon remove-set" title="Remove Set"><i class="fas fa-times"></i></button>
+                      </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-secondary add-set"><i class="fas fa-plus"></i> Add Set</button>
+                  </div>
+                </div>
+                
+                <button type="button" class="btn btn-secondary add-exercise"><i class="fas fa-plus"></i> Add Exercise</button>
+              </div>
+              
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Workout</button>
+                <button type="reset" class="btn btn-outline"><i class="fas fa-redo"></i> Clear Form</button>
+              </div>
+            </form>
+          </div>
+          
+          <div class="tracker-sidebar">
+            <div class="recent-exercises glass-card">
+              <h3>Recent Exercises</h3>
+              <ul class="exercise-list">
+                <li><button type="button">Bench Press</button></li>
+                <li><button type="button">Squat</button></li>
+                <li><button type="button">Deadlift</button></li>
+                <li><button type="button">Pull-ups</button></li>
+                <li><button type="button">Shoulder Press</button></li>
+                <li><button type="button">Bicep Curls</button></li>
+                <li><button type="button">Tricep Extensions</button></li>
+                <li><button type="button">Leg Press</button></li>
+              </ul>
+            </div>
+            
+            <div class="workout-templates glass-card">
+              <h3>Workout Templates</h3>
+              <ul class="template-list">
+                <li><button type="button">Upper Body</button></li>
+                <li><button type="button">Lower Body</button></li>
+                <li><button type="button">Push Day</button></li>
+                <li><button type="button">Pull Day</button></li>
+                <li><button type="button">Full Body</button></li>
+              </ul>
+              <button class="btn btn-text"><i class="fas fa-plus"></i> Create Template</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="75" width="75" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Guides</a></li>
+              <li><a href="#">Support</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Cookie Policy</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>FAQs</h4>
+            <ul>
+              <li><a href="#faq-account">Account Questions</a></li>
+              <li><a href="#faq-billing">Billing Questions</a></li>
+              <li><a href="#faq-features">Feature Questions</a></li>
+              <li><a href="#faq-support">Support Questions</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 RoyalFit. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/firebase-init.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/lazy-loading.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const workoutForm = document.getElementById('workout-form');
+      if (workoutForm) {
+        workoutForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Here you would typically save the workout data to Firebase
+          // For now, we'll just show the success message
+          showSuccessMessage('tracker');
+          
+          // Reset the form
+          this.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

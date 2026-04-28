@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing FAQs | RoyalFit</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/faq.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabf5GF9WiLkG2f1tWYxwvV4yMnXqa9Zg5iO3buz">
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">
+          <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="42" width="42" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </a>
+        <nav class="nav">
+          <button class="nav-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li class="auth-btn"><a href="signin.html" class="btn btn-secondary">Sign In</a></li>
+            <li class="auth-btn"><a href="signup.html" class="btn btn-primary">Sign Up</a></li>
+            <li class="user-menu-item" style="display: none;">
+              <div class="user-profile">
+                <div class="user-avatar"></div>
+                <span class="user-name"></span>
+                <div class="user-dropdown">
+                  <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                  <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                  <a href="#" id="sign-out-btn"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="faq-hero">
+      <div class="container">
+        <h1>Billing <span class="accent">FAQs</span></h1>
+        <p>Find answers to common questions about billing and subscriptions</p>
+      </div>
+    </section>
+
+    <section class="faq-content">
+      <div class="container">
+        <div class="faq-search">
+          <input type="text" placeholder="Search FAQs..." aria-label="Search FAQs">
+          <button type="button" aria-label="Search">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+
+        <div class="faq-categories">
+          <a href="faq-account.html">Account</a>
+          <a href="faq-billing.html" class="active">Billing</a>
+          <a href="faq-features.html">Features</a>
+          <a href="faq-support.html">Support</a>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What payment methods do you accept?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>We accept the following payment methods:</p>
+              <ul>
+                <li>Credit cards (Visa, MasterCard, American Express)</li>
+                <li>Debit cards</li>
+                <li>PayPal</li>
+                <li>Apple Pay</li>
+                <li>Google Pay</li>
+              </ul>
+              <p>All payments are processed securely through our payment partners.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How do I update my payment information?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>To update your payment information:</p>
+              <ol>
+                <li>Go to your account settings</li>
+                <li>Click on "Payment Methods"</li>
+                <li>Select "Add New Card" or "Update Existing Card"</li>
+                <li>Enter your new payment details</li>
+                <li>Save the changes</li>
+              </ol>
+              <p>Your new payment method will be used for future billing cycles.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What are your subscription plans?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>We offer three subscription plans:</p>
+              <ul>
+                <li>Basic Plan: $9.99/month - Essential features</li>
+                <li>Pro Plan: $19.99/month - Advanced features + priority support</li>
+                <li>Premium Plan: $29.99/month - All features + exclusive content</li>
+              </ul>
+              <p>All plans include a 14-day free trial. Annual subscriptions receive a 20% discount.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How do I cancel my subscription?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>To cancel your subscription:</p>
+              <ol>
+                <li>Go to your account settings</li>
+                <li>Click on "Subscription"</li>
+                <li>Select "Cancel Subscription"</li>
+                <li>Confirm your cancellation</li>
+              </ol>
+              <p>Your subscription will remain active until the end of your current billing period.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What is your refund policy?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Our refund policy includes:</p>
+              <ul>
+                <li>14-day money-back guarantee for new subscriptions</li>
+                <li>Pro-rated refunds for annual subscriptions</li>
+                <li>No refunds for partial months of service</li>
+                <li>Refunds processed within 5-10 business days</li>
+              </ul>
+              <p>To request a refund, contact our support team with your account details.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How do I view my billing history?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>To view your billing history:</p>
+              <ol>
+                <li>Go to your account settings</li>
+                <li>Click on "Billing History"</li>
+                <li>Select the time period you want to view</li>
+                <li>Download or print invoices as needed</li>
+              </ol>
+              <p>You can access up to 24 months of billing history in your account.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-contact">
+          <h2>Still have questions?</h2>
+          <p>Can't find what you're looking for? Our support team is here to help.</p>
+          <a href="contact.html" class="btn btn-primary">Contact Support</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="75" width="75" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="guides.html">Guides</a></li>
+              <li><a href="support.html">Support</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="terms-of-service.html">Terms of Service</a></li>
+              <li><a href="cookie-policy.html">Cookie Policy</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>FAQs</h4>
+            <ul>
+              <li><a href="faq-account.html">Account Questions</a></li>
+              <li><a href="faq-billing.html">Billing Questions</a></li>
+              <li><a href="faq-features.html">Feature Questions</a></li>
+              <li><a href="faq-support.html">Support Questions</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 RoyalFit. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/firebase-init.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/faq.js"></script>
+</body>
+</html> 

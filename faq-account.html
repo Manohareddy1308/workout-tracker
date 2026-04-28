@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account FAQs | RoyalFit</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/faq.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabf5GF9WiLkG2f1tWYxwvV4yMnXqa9Zg5iO3buz">
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">
+          <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="42" width="42" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </a>
+        <nav class="nav">
+          <button class="nav-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li class="auth-btn"><a href="signin.html" class="btn btn-secondary">Sign In</a></li>
+            <li class="auth-btn"><a href="signup.html" class="btn btn-primary">Sign Up</a></li>
+            <li class="user-menu-item" style="display: none;">
+              <div class="user-profile">
+                <div class="user-avatar"></div>
+                <span class="user-name"></span>
+                <div class="user-dropdown">
+                  <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                  <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                  <a href="#" id="sign-out-btn"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="faq-hero">
+      <div class="container">
+        <h1>Account <span class="accent">FAQs</span></h1>
+        <p>Find answers to common questions about your RoyalFit account</p>
+      </div>
+    </section>
+
+    <section class="faq-content">
+      <div class="container">
+        <div class="faq-search">
+          <input type="text" placeholder="Search FAQs..." aria-label="Search FAQs">
+          <button type="button" aria-label="Search">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+
+        <div class="faq-categories">
+          <a href="faq-account.html" class="active">Account</a>
+          <a href="faq-billing.html">Billing</a>
+          <a href="faq-features.html">Features</a>
+          <a href="faq-support.html">Support</a>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How do I create a RoyalFit account?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>To create a RoyalFit account:</p>
+              <ol>
+                <li>Click the "Sign Up" button in the top navigation</li>
+                <li>Enter your email address and create a password</li>
+                <li>Fill in your basic profile information</li>
+                <li>Verify your email address</li>
+              </ol>
+              <p>Once completed, you'll have full access to all RoyalFit features.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How do I reset my password?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>To reset your password:</p>
+              <ol>
+                <li>Click "Forgot Password" on the sign-in page</li>
+                <li>Enter your registered email address</li>
+                <li>Check your email for a password reset link</li>
+                <li>Click the link and create a new password</li>
+              </ol>
+              <p>If you don't receive the email, check your spam folder or contact support.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How do I update my profile information?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>To update your profile:</p>
+              <ol>
+                <li>Click on your profile picture in the top right</li>
+                <li>Select "Profile Settings"</li>
+                <li>Update your information in the relevant sections</li>
+                <li>Click "Save Changes"</li>
+              </ol>
+              <p>You can update your personal information, fitness goals, and preferences at any time.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Can I delete my account?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes, you can delete your account:</p>
+              <ol>
+                <li>Go to your profile settings</li>
+                <li>Scroll to the bottom and click "Delete Account"</li>
+                <li>Confirm your decision</li>
+                <li>Enter your password to verify</li>
+              </ol>
+              <p>Note: This action cannot be undone. All your data will be permanently deleted.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How do I change my email address?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>To change your email address:</p>
+              <ol>
+                <li>Go to your profile settings</li>
+                <li>Click on "Email Settings"</li>
+                <li>Enter your new email address</li>
+                <li>Verify the new email address</li>
+              </ol>
+              <p>You'll need to verify the new email address before the change takes effect.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How do I connect my fitness devices?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>To connect your fitness devices:</p>
+              <ol>
+                <li>Go to "Device Settings" in your profile</li>
+                <li>Click "Add New Device"</li>
+                <li>Select your device type</li>
+                <li>Follow the connection instructions</li>
+              </ol>
+              <p>We support various fitness devices including smartwatches, heart rate monitors, and fitness trackers.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-contact">
+          <h2>Still have questions?</h2>
+          <p>Can't find what you're looking for? Our support team is here to help.</p>
+          <a href="contact.html" class="btn btn-primary">Contact Support</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="75" width="75" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="guides.html">Guides</a></li>
+              <li><a href="support.html">Support</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="terms-of-service.html">Terms of Service</a></li>
+              <li><a href="cookie-policy.html">Cookie Policy</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>FAQs</h4>
+            <ul>
+              <li><a href="faq-account.html">Account Questions</a></li>
+              <li><a href="faq-billing.html">Billing Questions</a></li>
+              <li><a href="faq-features.html">Feature Questions</a></li>
+              <li><a href="faq-support.html">Support Questions</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 RoyalFit. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/firebase-init.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/faq.js"></script>
+</body>
+</html> 

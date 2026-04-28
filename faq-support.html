@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support FAQs | RoyalFit</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/faq.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">
+          <span class="logo-icon"><img src="/placeholder.svg?height=32&width=32" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </a>
+        <nav class="nav">
+          <button class="nav-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li class="auth-btn"><a href="signin.html" class="btn btn-secondary">Sign In</a></li>
+            <li class="auth-btn"><a href="signup.html" class="btn btn-primary">Sign Up</a></li>
+            <li class="user-menu-item" style="display: none;">
+              <div class="user-profile">
+                <div class="user-avatar"></div>
+                <span class="user-name"></span>
+                <div class="user-dropdown">
+                  <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                  <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                  <a href="#" id="sign-out-btn"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="faq-hero">
+      <div class="container">
+        <h1>Support <span class="accent">FAQs</span></h1>
+        <p>Get answers to common questions about our support services</p>
+      </div>
+    </section>
+
+    <section class="faq-content">
+      <div class="container">
+        <div class="faq-search">
+          <input type="text" placeholder="Search FAQs..." aria-label="Search FAQs">
+          <button type="button" aria-label="Search">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+
+        <div class="faq-categories">
+          <a href="faq-account.html">Account</a>
+          <a href="faq-billing.html">Billing</a>
+          <a href="faq-features.html">Features</a>
+          <a href="faq-support.html" class="active">Support</a>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How do I contact RoyalFit support?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>You can contact our support team through multiple channels:</p>
+              <ul>
+                <li>Live chat: Available 24/7 on our website</li>
+                <li>Email: support@royalfit.com</li>
+                <li>Phone: +1 (555) 123-4567</li>
+                <li>In-app support: Access through the help menu</li>
+              </ul>
+              <p>Response times vary by channel, with live chat typically being the fastest option.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What are your support hours?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Our support availability varies by service:</p>
+              <ul>
+                <li>Live chat: 24/7</li>
+                <li>Email support: 24/7 (response within 24 hours)</li>
+                <li>Phone support: Monday-Friday, 9am-6pm EST</li>
+                <li>Community forums: Always available</li>
+              </ul>
+              <p>Premium members receive priority support with faster response times.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How do I access the knowledge base?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>To access our knowledge base:</p>
+              <ol>
+                <li>Go to the "Support" page</li>
+                <li>Click on "Knowledge Base"</li>
+                <li>Browse by category or use the search function</li>
+                <li>Access video tutorials and written guides</li>
+              </ol>
+              <p>You can also find quick links to common topics in your dashboard's help section.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How do I report a bug or technical issue?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>To report a bug or technical issue:</p>
+              <ol>
+                <li>Go to the "Support" page</li>
+                <li>Click "Report an Issue"</li>
+                <li>Fill out the bug report form</li>
+                <li>Include screenshots or steps to reproduce</li>
+                <li>Submit the report</li>
+              </ol>
+              <p>Our technical team will review and respond to your report within 48 hours.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How do I get help with my workout plan?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>For workout plan assistance:</p>
+              <ul>
+                <li>Consult our workout guides in the knowledge base</li>
+                <li>Connect with a personal trainer through our platform</li>
+                <li>Join community workout groups</li>
+                <li>Schedule a consultation with our fitness experts</li>
+              </ul>
+              <p>Premium members have access to personalized workout plan reviews and adjustments.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What support is available for mobile app issues?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>For mobile app support:</p>
+              <ul>
+                <li>Check our mobile app troubleshooting guide</li>
+                <li>Contact support through the app's help menu</li>
+                <li>Submit a bug report with device information</li>
+                <li>Access app-specific FAQs in the knowledge base</li>
+              </ul>
+              <p>Make sure to include your device type and app version when reporting issues.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-contact">
+          <h2>Need more help?</h2>
+          <p>Our support team is here to assist you with any questions or concerns.</p>
+          <a href="contact.html" class="btn btn-primary">Contact Support</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="logo-icon"><img src="/placeholder.svg?height=32&width=32" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="guides.html">Guides</a></li>
+              <li><a href="support.html">Support</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="terms-of-service.html">Terms of Service</a></li>
+              <li><a href="cookie-policy.html">Cookie Policy</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>FAQs</h4>
+            <ul>
+              <li><a href="faq-account.html">Account Questions</a></li>
+              <li><a href="faq-billing.html">Billing Questions</a></li>
+              <li><a href="faq-features.html">Feature Questions</a></li>
+              <li><a href="faq-support.html">Support Questions</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 RoyalFit. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/firebase-init.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/faq.js"></script>
+</body>
+</html> 

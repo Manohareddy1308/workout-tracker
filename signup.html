@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up | RoyalFit</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="icon" type="image/png" href="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabf5GF9WiLkG2f1tWYxwvV4yMnXqa9Zg5iO3buz">
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="42" width="42" alt="RoyalFit Logo"></span>
+        <span class="logo-text">RoyalFit</span>
+      </a>
+      <nav class="nav">
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="tracker.html">Tracker</a></li>
+          <li><a href="nutrition.html">Nutrition</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li class="auth-btn"><a href="signin.html" class="btn btn-secondary">Sign In</a></li>
+          <li class="auth-btn"><a href="signup.html" class="btn btn-primary active">Sign Up</a></li>
+          <li class="user-menu-item" style="display: none;">
+            <div class="user-profile">
+              <div class="user-avatar"></div>
+              <span class="user-name"></span>
+              <div class="user-dropdown">
+                <a href="profile.html">Profile</a>
+                <a href="settings.html">Settings</a>
+                <a href="#" id="sign-out-btn">Sign Out</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="auth-section">
+    <div class="container">
+      <div class="auth-container glass-card">
+        <div class="auth-content">
+          <h1>Create Your <span class="accent">Royal</span> Account</h1>
+          <p>Join our premium fitness community and start tracking your workouts like royalty.</p>
+          
+          <form id="signup-form" class="auth-form">
+            <div class="form-group">
+              <label for="signup-name">Full Name</label>
+              <input type="text" id="signup-name" name="signup-name" placeholder="Enter your full name" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="signup-email">Email Address</label>
+              <input type="email" id="signup-email" name="signup-email" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="signup-password">Password</label>
+              <input type="password" id="signup-password" name="signup-password" placeholder="Create a password" required>
+              <div class="password-strength">
+                <div class="strength-meter">
+                  <span></span>
+                </div>
+                <p class="strength-text">Password strength: <span>Weak</span></p>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="signup-confirm-password">Confirm Password</label>
+              <input type="password" id="signup-confirm-password" name="signup-confirm-password" placeholder="Confirm your password" required>
+            </div>
+            
+            <div class="form-group checkbox-group">
+              <input type="checkbox" id="terms" name="terms" required>
+              <label for="terms">I agree to the <a href="terms-of-service.html">Terms of Service</a> and <a href="privacy-policy.html">Privacy Policy</a></label>
+            </div>
+            
+            <div id="auth-error" class="auth-error"></div>
+            <div id="auth-success" class="auth-success"></div>
+            
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+          </form>
+          
+          <p class="auth-redirect">Already have an account? <a href="signin.html">Sign In</a></p>
+        </div>
+        <div class="auth-image">
+          <img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabf6SpcYc51TXNEn70BQbfI95ZgiqHaSkyrh4wu" height="600" width="400" alt="Person exercising" loading="eager">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="75" width="75" alt="RoyalFit Logo"></span>
+        <span class="logo-text">RoyalFit</span>
+      </div>
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="guides.html">Guides</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-of-service.html">Terms of Service</a></li>
+            <li><a href="cookie-policy.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>FAQs</h4>
+          <ul>
+            <li><a href="faq-account.html">Account Questions</a></li>
+            <li><a href="faq-billing.html">Billing Questions</a></li>
+            <li><a href="faq-features.html">Feature Questions</a></li>
+            <li><a href="faq-support.html">Support Questions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 RoyalFit. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/firebase-init.js"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/lazy-loading.js"></script>
+</body>
+</html>
+

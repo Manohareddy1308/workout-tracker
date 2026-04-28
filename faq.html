@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frequently Asked Questions | RoyalFit</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="icon" type="image/png" href="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabf5GF9WiLkG2f1tWYxwvV4yMnXqa9Zg5iO3buz">
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="42" width="42" alt="RoyalFit Logo"></span>
+        <span class="logo-text">RoyalFit</span>
+      </a>
+      <nav class="nav">
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="tracker.html">Tracker</a></li>
+          <li><a href="nutrition.html">Nutrition</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li class="auth-btn"><a href="signin.html" class="btn btn-secondary">Sign In</a></li>
+          <li class="auth-btn"><a href="signup.html" class="btn btn-primary">Sign Up</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-header">
+    <div class="container">
+      <h1>Frequently Asked <span class="accent">Questions</span></h1>
+      <p>Find answers to the most common questions about RoyalFit.</p>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container">
+      <div class="faq-tabs">
+        <button class="tab-btn active" data-tab="account">Account</button>
+        <button class="tab-btn" data-tab="billing">Billing</button>
+        <button class="tab-btn" data-tab="features">Features</button>
+        <button class="tab-btn" data-tab="technical">Technical</button>
+        <button class="tab-btn" data-tab="privacy">Privacy & Security</button>
+      </div>
+
+      <div class="faq-tab-content">
+        <!-- Account FAQs -->
+        <div class="tab-pane active" id="account">
+          <div class="content-block glass-card">
+            <h2>Account Questions</h2>
+            
+            <div class="faq-accordion">
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>How do I create an account?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>Creating an account is simple! Click on the "Sign Up" button in the top right corner of the page. Fill in your details including your name, email address, and password. Agree to the Terms of Service and Privacy Policy, then click "Create Account". You'll receive a confirmation email to verify your account.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>How do I reset my password?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>If you've forgotten your password, click on the "Sign In" button, then click the "Forgot password?" link below the password field. Enter your email address, and we'll send you a link to reset your password. Follow the instructions in the email to create a new password.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>Can I change my email address?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>Currently, your email address serves as your unique identifier and cannot be changed. If you need to use a different email address, you'll need to create a new account. We're working on adding the ability to change email addresses in a future update.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>How do I delete my account?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>To delete your account, go to your Profile page and navigate to the Security tab. Scroll down to the "Danger Zone" section and click on "Delete Account". You'll be asked to confirm your password for security purposes. Please note that account deletion is permanent and all your data will be removed from our systems.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>What happens to my data if I delete my account?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>When you delete your account, all your personal information, workout history, and nutrition data will be permanently removed from our systems. This action cannot be undone, so please make sure to export any data you wish to keep before deleting your account.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Billing FAQs -->
+        <div class="tab-pane" id="billing">
+          <div class="content-block glass-card">
+            <h2>Billing Questions</h2>
+            
+            <div class="faq-accordion">
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>What payment methods do you accept?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>We accept all major credit cards (Visa, Mastercard, American Express, Discover), PayPal, and Apple Pay. For annual subscriptions, we also offer bank transfer options. All payments are processed securely through our payment providers.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>How do I upgrade to a premium plan?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>To upgrade to a premium plan, go to your Profile page and click on the "Subscription" tab. You'll see the available plans and their features. Select the plan that best suits your needs, enter your payment information, and confirm your subscription.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>Can I cancel my subscription at any time?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>Yes, you can cancel your subscription at any time. Go to your Profile page, click on the "Subscription" tab, and select "Cancel Subscription". Your subscription will remain active until the end of your current billing period, after which it will not renew.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>Do you offer refunds?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>We offer a 14-day money-back guarantee for all new subscriptions. If you're not satisfied with our service within the first 14 days, contact our support team for a full refund. After this period, we do not offer refunds for partial subscription periods.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>Is there a free trial available?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>Yes, we offer a 7-day free trial for all new users. You can access all premium features during this period. No credit card is required to start your free trial. At the end of the trial, you can choose to subscribe to a premium plan or continue with the free basic plan.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Features FAQs -->
+        <div class="tab-pane" id="features">
+          <div class="content-block glass-card">
+            <h2>Feature Questions</h2>
+            
+            <div class="faq-accordion">
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>What features are included in the free plan?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>The free plan includes basic workout tracking, limited workout history (up to 10 workouts), basic exercise library, and simple progress charts. You can track your workouts, set basic goals, and monitor your progress with essential metrics.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>Can I create custom workouts?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>Yes, all users can create custom workouts. You can add exercises, set the number of sets and reps, and specify weights or other metrics. Premium users can also save workout templates, share workouts with friends, and access advanced workout planning features.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>How do I track my progress?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>RoyalFit offers several ways to track your progress. On your Dashboard, you'll find progress charts showing your workout frequency, volume, and performance over time. You can also set goals and track your progress towards them. Premium users get access to advanced analytics, body measurements tracking, and detailed performance metrics.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>Is there a mobile app available?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>Yes, we have mobile apps available for both iOS and Android devices. You can download them from the App Store or Google Play Store. The mobile apps offer all the features of the web version, plus offline workout tracking and push notifications for workout reminders.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>Can I export my workout data?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>Yes, premium users can export their workout data in CSV or JSON format. Go to your Profile page, click on the "Data" tab, and select "Export Data". You can choose to export all data or select specific date ranges and data types.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Technical FAQs -->
+        <div class="tab-pane" id="technical">
+          <div class="content-block glass-card">
+            <h2>Technical Questions</h2>
+            
+            <div class="faq-accordion">
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>Which browsers are supported?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>RoyalFit supports all modern browsers including Chrome, Firefox, Safari, and Edge. We recommend keeping your browser updated to the latest version for the best experience. Internet Explorer is not supported.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>Can I use RoyalFit offline?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>Our mobile apps support offline workout tracking. You can log your workouts without an internet connection, and they will sync to your account when you're back online. The web version requires an internet connection to function properly.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>How do I report a bug or technical issue?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>If you encounter a bug or technical issue, please contact our support team through the "Help" section in your account or email us at support@royalfit.com. Please include as much detail as possible, including the device and browser you're using, steps to reproduce the issue, and screenshots if applicable.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>Is my data backed up?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>Yes, all your data is automatically backed up to our secure cloud servers. We perform regular backups to ensure your data is safe. Premium users can also manually back up their data at any time from the Profile page.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>Can I sync RoyalFit with other fitness apps?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>Yes, RoyalFit can sync with popular fitness apps and devices including Apple Health, Google Fit, Fitbit, and Garmin. Go to your Profile page, click on the "Integrations" tab, and select the apps you want to connect. Premium users get access to additional integration options.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Privacy & Security FAQs -->
+        <div class="tab-pane" id="privacy">
+          <div class="content-block glass-card">
+            <h2>Privacy & Security Questions</h2>
+            
+            <div class="faq-accordion">
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>How is my personal data protected?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>We take data protection very seriously. All personal data is encrypted both in transit and at rest. We use industry-standard security measures to protect your information, including secure SSL connections, regular security audits, and strict access controls. For more details, please see our Privacy Policy.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>Do you share my data with third parties?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>We do not sell your personal data to third parties. We may share anonymized, aggregated data for research purposes or to improve our services. We only share your personal information with third-party service providers who help us deliver our services (such as payment processors), and they are bound by strict confidentiality agreements.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>Can I request a copy of my data?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>Yes, you can request a copy of all the data we hold about you. Go to your Profile page, click on the "Privacy" tab, and select "Request Data Export". We'll process your request and provide a complete copy of your data in a machine-readable format within 30 days.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>How can I enable two-factor authentication?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>To enable two-factor authentication (2FA), go to your Profile page and navigate to the Security tab. Toggle on the "Enable 2FA" option and follow the instructions to set it up using an authenticator app. Once enabled, you'll need to enter a verification code in addition to your password when signing in.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <h3>What happens to my data if RoyalFit shuts down?</h3>
+                  <span class="icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                  <p>In the unlikely event that RoyalFit ceases operations, we will provide advance notice to all users and offer the opportunity to export all your data. After the shutdown, all personal data will be securely deleted from our systems in accordance with our data retention policies and applicable laws.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="content-block glass-card">
+        <h2>Still Have Questions?</h2>
+        <p>If you couldn't find the answer to your question, please don't hesitate to contact our support team. We're here to help!</p>
+        <div class="cta-buttons">
+          <a href="contact.html" class="btn btn-primary">Contact Support</a>
+          <a href="support.html" class="btn btn-outline">Browse Support Articles</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="75" width="75" alt="RoyalFit Logo"></span>
+        <span class="logo-text">RoyalFit</span>
+      </div>
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="guides.html">Guides</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-of-service.html">Terms of Service</a></li>
+            <li><a href="cookie-policy.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>FAQs</h4>
+          <ul>
+            <li><a href="faq.html#account">Account Questions</a></li>
+            <li><a href="faq.html#billing">Billing Questions</a></li>
+            <li><a href="faq.html#features">Feature Questions</a></li>
+            <li><a href="faq.html#technical">Technical Questions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 RoyalFit. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/firebase-auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // FAQ Tabs
+  document.addEventListener('DOMContentLoaded', function() {
+    const tabButtons = document.querySelectorAll('.faq-tabs .tab-btn');
+    const tabPanes = document.querySelectorAll('.faq-tab-content .tab-pane');
+    
+    tabButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        // Remove active class from all buttons and panes
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        tabPanes.forEach(pane => pane.classList.remove('active'));
+        
+        // Add active class to clicked button
+        this.classList.add('active');
+        
+        // Show corresponding tab pane
+        const tabId = this.dataset.tab;
+        const tabPane = document.getElementById(tabId);
+        
+        if (tabPane) {
+          tabPane.classList.add('active');
+        }
+      });
+    });
+    
+    // FAQ Accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(item => {
+      const question = item.querySelector('.faq-question');
+      
+      question.addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+    });
+  });
+</script>
+</body>
+</html>
+

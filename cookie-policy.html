@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie Policy | RoyalFit</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/legal.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabf5GF9WiLkG2f1tWYxwvV4yMnXqa9Zg5iO3buz">
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">
+          <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="42" width="42" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </a>
+        <nav class="nav">
+          <button class="nav-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li class="auth-btn"><a href="signin.html" class="btn btn-secondary">Sign In</a></li>
+            <li class="auth-btn"><a href="signup.html" class="btn btn-primary">Sign Up</a></li>
+            <li class="user-menu-item" style="display: none;">
+              <div class="user-profile">
+                <div class="user-avatar"></div>
+                <span class="user-name"></span>
+                <div class="user-dropdown">
+                  <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                  <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                  <a href="#" id="sign-out-btn"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="legal-hero">
+      <div class="container">
+        <h1>Cookie <span class="accent">Policy</span></h1>
+        <p>Last updated: March 15, 2024</p>
+      </div>
+    </section>
+
+    <section class="legal-content">
+      <div class="container">
+        <div class="legal-section">
+          <h2>1. What Are Cookies</h2>
+          <p>Cookies are small text files that are placed on your computer or mobile device when you visit our website. They help us provide you with a better experience by:</p>
+          <ul>
+            <li>Remembering your preferences</li>
+            <li>Understanding how you use our site</li>
+            <li>Improving our services</li>
+          </ul>
+        </div>
+
+        <div class="legal-section">
+          <h2>2. Types of Cookies We Use</h2>
+          <h3>2.1 Essential Cookies</h3>
+          <p>These cookies are necessary for the website to function properly. They enable core functionality such as:</p>
+          <ul>
+            <li>User authentication</li>
+            <li>Security features</li>
+            <li>Account management</li>
+          </ul>
+
+          <h3>2.2 Performance Cookies</h3>
+          <p>These cookies help us understand how visitors interact with our website by:</p>
+          <ul>
+            <li>Collecting analytics data</li>
+            <li>Measuring page load times</li>
+            <li>Tracking user behavior</li>
+          </ul>
+
+          <h3>2.3 Functionality Cookies</h3>
+          <p>These cookies enable enhanced functionality and personalization:</p>
+          <ul>
+            <li>Language preferences</li>
+            <li>Theme settings</li>
+            <li>Customized content</li>
+          </ul>
+
+          <h3>2.4 Marketing Cookies</h3>
+          <p>These cookies are used to track visitors across websites to:</p>
+          <ul>
+            <li>Display relevant advertisements</li>
+            <li>Measure campaign effectiveness</li>
+            <li>Improve marketing strategies</li>
+          </ul>
+        </div>
+
+        <div class="legal-section">
+          <h2>3. How We Use Cookies</h2>
+          <p>We use cookies for various purposes, including:</p>
+          <ul>
+            <li>Providing and maintaining our services</li>
+            <li>Improving user experience</li>
+            <li>Analyzing website performance</li>
+            <li>Personalizing content and advertisements</li>
+            <li>Ensuring security and preventing fraud</li>
+          </ul>
+        </div>
+
+        <div class="legal-section">
+          <h2>4. Third-Party Cookies</h2>
+          <p>We may use services from third parties that also use cookies:</p>
+          <ul>
+            <li>Analytics providers (e.g., Google Analytics)</li>
+            <li>Advertising networks</li>
+            <li>Social media platforms</li>
+            <li>Payment processors</li>
+          </ul>
+          <p>These third parties have their own privacy policies and cookie practices.</p>
+        </div>
+
+        <div class="legal-section">
+          <h2>5. Managing Cookies</h2>
+          <p>You can control and manage cookies in various ways:</p>
+          <ul>
+            <li>Browser settings to block or delete cookies</li>
+            <li>Our cookie consent banner</li>
+            <li>Third-party opt-out tools</li>
+          </ul>
+          <p>Please note that blocking certain cookies may impact your experience on our website.</p>
+        </div>
+
+        <div class="legal-section">
+          <h2>6. Cookie Duration</h2>
+          <p>Cookies can remain on your device for different periods:</p>
+          <ul>
+            <li>Session cookies (temporary)</li>
+            <li>Persistent cookies (remain until expiry)</li>
+            <li>Third-party cookies (vary by provider)</li>
+          </ul>
+        </div>
+
+        <div class="legal-section">
+          <h2>7. Updates to This Policy</h2>
+          <p>We may update this Cookie Policy from time to time. We will notify you of any changes by posting the new policy on this page and updating the "Last updated" date.</p>
+        </div>
+
+        <div class="legal-section">
+          <h2>8. Contact Us</h2>
+          <p>If you have any questions about our Cookie Policy, please contact us at:</p>
+          <ul>
+            <li>Email: privacy@royalfit.com</li>
+            <li>Address: 123 Fitness Street, Workout City, WC 12345</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="75" width="75" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="guides.html">Guides</a></li>
+              <li><a href="support.html">Support</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="terms-of-service.html">Terms of Service</a></li>
+              <li><a href="cookie-policy.html">Cookie Policy</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>FAQs</h4>
+            <ul>
+              <li><a href="faq-account.html">Account Questions</a></li>
+              <li><a href="faq-billing.html">Billing Questions</a></li>
+              <li><a href="faq-features.html">Feature Questions</a></li>
+              <li><a href="faq-support.html">Support Questions</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 RoyalFit. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/firebase-init.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html> 

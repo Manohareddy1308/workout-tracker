@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workout Schedule | RoyalFit</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/schedule.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="icon" type="image/png" href="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabf5GF9WiLkG2f1tWYxwvV4yMnXqa9Zg5iO3buz">
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><img src="/placeholder.svg?height=32&width=32" alt="RoyalFit Logo"></span>
+        <span class="logo-text">RoyalFit</span>
+      </a>
+      <nav class="nav">
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html" class="active">Dashboard</a></li>
+          <li><a href="tracker.html">Tracker</a></li>
+          <li><a href="nutrition.html">Nutrition</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="#" id="sign-out-btn" class="user-menu">
+            <div class="user-avatar">JD</div>
+            <span class="user-name">John Doe</span>
+            <i class="fas fa-sign-out-alt"></i>
+          </a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-header">
+    <div class="container">
+      <div class="header-content glass-card">
+        <h1>Workout <span class="accent">Schedule</span></h1>
+        <p>Plan and schedule your upcoming workouts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="schedule-content">
+    <div class="container">
+      <div class="schedule-controls glass-card">
+        <div class="month-navigation">
+          <button id="prev-month" class="btn btn-outline"><i class="fas fa-chevron-left"></i></button>
+          <h2 id="current-month">April 2025</h2>
+          <button id="next-month" class="btn btn-outline"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="view-controls">
+          <button id="month-view" class="btn btn-primary active">Month</button>
+          <button id="week-view" class="btn btn-outline">Week</button>
+          <button id="day-view" class="btn btn-outline">Day</button>
+        </div>
+      </div>
+
+      <div class="calendar glass-card">
+        <div class="calendar-header">
+          <div class="weekday">Sunday</div>
+          <div class="weekday">Monday</div>
+          <div class="weekday">Tuesday</div>
+          <div class="weekday">Wednesday</div>
+          <div class="weekday">Thursday</div>
+          <div class="weekday">Friday</div>
+          <div class="weekday">Saturday</div>
+        </div>
+        <div id="calendar-grid" class="calendar-grid">
+          <!-- Calendar days will be generated here -->
+        </div>
+      </div>
+
+      <div class="add-workout-btn">
+        <button id="add-scheduled-workout" class="btn btn-primary btn-large">
+          <i class="fas fa-plus"></i> Schedule Workout
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add Workout Modal -->
+  <div id="schedule-modal" class="modal">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h2>Schedule Workout</h2>
+        <button class="close-modal"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="schedule-workout-form">
+          <div class="form-group">
+            <label for="workout-date">Date</label>
+            <input type="date" id="workout-date" name="workout-date" required>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="workout-time">Time</label>
+              <input type="time" id="workout-time" name="workout-time" required>
+            </div>
+            <div class="form-group">
+              <label for="workout-duration">Duration (minutes)</label>
+              <input type="number" id="workout-duration" name="workout-duration" min="5" step="5" value="60" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="workout-title">Workout Title</label>
+            <input type="text" id="workout-title" name="workout-title" placeholder="e.g., Upper Body Strength" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="workout-template">Workout Template (Optional)</label>
+            <select id="workout-template" name="workout-template">
+              <option value="">Select a template</option>
+              <option value="upper-body">Upper Body</option>
+              <option value="lower-body">Lower Body</option>
+              <option value="push-day">Push Day</option>
+              <option value="pull-day">Pull Day</option>
+              <option value="full-body">Full Body</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="workout-notes">Notes (Optional)</label>
+            <textarea id="workout-notes" name="workout-notes" rows="3" placeholder="Add any notes about this workout"></textarea>
+          </div>
+          
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="workout-reminder" name="workout-reminder" checked>
+            <label for="workout-reminder">Send reminder notification</label>
+          </div>
+          
+          <div class="form-group">
+            <label for="reminder-time">Reminder Time</label>
+            <select id="reminder-time" name="reminder-time">
+              <option value="15">15 minutes before</option>
+              <option value="30" selected>30 minutes before</option>
+              <option value="60">1 hour before</option>
+              <option value="120">2 hours before</option>
+              <option value="1440">1 day before</option>
+            </select>
+          </div>
+          
+          <div id="schedule-error" class="error-message"></div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Workout</button>
+            <button type="button" class="btn btn-outline cancel-modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span class="logo-icon"><img src="/placeholder.svg?height=32&width=32" alt="RoyalFit Logo"></span>
+        <span class="logo-text">RoyalFit</span>
+      </div>
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="guides.html">Guides</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-of-service.html">Terms of Service</a></li>
+            <li><a href="cookie-policy.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="faq.html">FAQs</a></li>
+            <li><a href="support.html">Support Center</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 RoyalFit. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/firebase-auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/schedule.js"></script>
+</body>
+</html>
+

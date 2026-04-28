@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | RoyalFit</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">
+          <span class="logo-icon"><img src="/placeholder.svg?height=32&width=32" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </a>
+        <nav class="nav">
+          <button class="nav-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+            <li><a href="profile.html" class="active">Profile</a></li>
+            <li class="auth-btn"><a href="signin.html" class="btn btn-secondary">Sign In</a></li>
+            <li class="auth-btn"><a href="signup.html" class="btn btn-primary">Sign Up</a></li>
+            <li class="user-menu-item" style="display: none;">
+              <div class="user-profile">
+                <div class="user-avatar"></div>
+                <span class="user-name"></span>
+                <div class="user-dropdown">
+                  <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                  <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                  <a href="#" id="sign-out-btn"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="profile-header">
+      <div class="container">
+        <div class="profile-header-content glass-card">
+          <div class="profile-avatar">
+            <div class="avatar-placeholder"></div>
+            <button class="avatar-upload-btn"><i class="fas fa-camera"></i></button>
+          </div>
+          <div class="profile-info">
+            <h1 id="profile-name"></h1>
+            <p>Member since <span id="member-since"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-content">
+      <div class="container">
+        <div class="profile-tabs">
+          <button class="tab-btn active" data-tab="personal">Personal Info</button>
+          <button class="tab-btn" data-tab="fitness">Fitness Profile</button>
+          <button class="tab-btn" data-tab="preferences">Preferences</button>
+          <button class="tab-btn" data-tab="security">Security</button>
+        </div>
+
+        <div class="profile-tab-content">
+          <div class="tab-pane active" id="personal">
+            <div class="profile-form glass-card">
+              <h2>Personal Information</h2>
+              <form id="personal-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="first-name">First Name</label>
+                    <input type="text" id="first-name" name="first-name" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="last-name">Last Name</label>
+                    <input type="text" id="last-name" name="last-name" required>
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label for="email">Email Address</label>
+                  <input type="email" id="email" name="email" required disabled>
+                  <small>Email cannot be changed. This is your login identifier.</small>
+                </div>
+                
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone">
+                  </div>
+                  <div class="form-group">
+                    <label for="birthdate">Date of Birth</label>
+                    <input type="date" id="birthdate" name="birthdate">
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label for="bio">Bio</label>
+                  <textarea id="bio" name="bio" rows="4"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          
+          <div class="tab-pane" id="fitness">
+            <div class="profile-form glass-card">
+              <h2>Fitness Profile</h2>
+              <form id="fitness-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="height">Height</label>
+                    <div class="input-with-unit">
+                      <input type="number" id="height" name="height" min="0" step="0.1">
+                      <span class="unit">cm</span>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="weight">Weight</label>
+                    <div class="input-with-unit">
+                      <input type="number" id="weight" name="weight" min="0" step="0.1">
+                      <span class="unit">kg</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label>Fitness Level</label>
+                  <div class="radio-group">
+                    <div class="radio-option">
+                      <input type="radio" id="beginner" name="fitness-level" value="beginner">
+                      <label for="beginner">Beginner</label>
+                    </div>
+                    <div class="radio-option">
+                      <input type="radio" id="intermediate" name="fitness-level" value="intermediate">
+                      <label for="intermediate">Intermediate</label>
+                    </div>
+                    <div class="radio-option">
+                      <input type="radio" id="advanced" name="fitness-level" value="advanced">
+                      <label for="advanced">Advanced</label>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label>Fitness Goals (Select all that apply)</label>
+                  <div class="checkbox-group">
+                    <div class="checkbox-option">
+                      <input type="checkbox" id="goal-strength" name="fitness-goals" value="strength">
+                      <label for="goal-strength">Build Strength</label>
+                    </div>
+                    <div class="checkbox-option">
+                      <input type="checkbox" id="goal-muscle" name="fitness-goals" value="muscle">
+                      <label for="goal-muscle">Gain Muscle</label>
+                    </div>
+                    <div class="checkbox-option">
+                      <input type="checkbox" id="goal-weight" name="fitness-goals" value="weight">
+                      <label for="goal-weight">Lose Weight</label>
+                    </div>
+                    <div class="checkbox-option">
+                      <input type="checkbox" id="goal-endurance" name="fitness-goals" value="endurance">
+                      <label for="goal-endurance">Improve Endurance</label>
+                    </div>
+                    <div class="checkbox-option">
+                      <input type="checkbox" id="goal-health" name="fitness-goals" value="health">
+                      <label for="goal-health">Overall Health</label>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          
+          <div class="tab-pane" id="preferences">
+            <div class="profile-form glass-card">
+              <h2>Preferences</h2>
+              <form id="preferences-form">
+                <div class="form-group">
+                  <label for="units">Unit System</label>
+                  <select id="units" name="units">
+                    <option value="metric">Metric (kg, cm)</option>
+                    <option value="imperial">Imperial (lb, in)</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label>Notifications</label>
+                  <div class="toggle-group">
+                    <div class="toggle-option">
+                      <span>Workout Reminders</span>
+                      <label class="toggle">
+                        <input type="checkbox" name="workout-reminders">
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                    <div class="toggle-option">
+                      <span>Goal Achievements</span>
+                      <label class="toggle">
+                        <input type="checkbox" name="goal-achievements">
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                    <div class="toggle-option">
+                      <span>Weekly Reports</span>
+                      <label class="toggle">
+                        <input type="checkbox" name="weekly-reports">
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                    <div class="toggle-option">
+                      <span>New Features</span>
+                      <label class="toggle">
+                        <input type="checkbox" name="new-features">
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label for="theme">Theme</label>
+                  <select id="theme" name="theme">
+                    <option value="system">System Default</option>
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                  </select>
+                </div>
+                
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          
+          <div class="tab-pane" id="security">
+            <div class="profile-form glass-card">
+              <h2>Security</h2>
+              <form id="security-form">
+                <div class="form-group">
+                  <label for="current-password">Current Password</label>
+                  <input type="password" id="current-password" name="current-password" placeholder="Enter your current password" required>
+                </div>
+                
+                <div class="form-group">
+                  <label for="new-password">New Password</label>
+                  <input type="password" id="new-password" name="new-password" placeholder="Enter new password">
+                </div>
+                
+                <div class="form-group">
+                  <label for="confirm-password">Confirm New Password</label>
+                  <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm new password">
+                </div>
+                
+                <div class="form-group">
+                  <label>Two-Factor Authentication</label>
+                  <div class="toggle-option">
+                    <span>Enable 2FA</span>
+                    <label class="toggle">
+                      <input type="checkbox">
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                </div>
+                
+                <div id="auth-error" class="auth-error"></div>
+                
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-lock"></i> Update Password</button>
+                </div>
+              </form>
+              
+              <div class="danger-zone">
+                <h3>Danger Zone</h3>
+                <p>Once you delete your account, there is no going back. Please be certain.</p>
+                <button type="button" id="delete-account-btn" class="btn btn-danger"><i class="fas fa-trash-alt"></i> Delete Account</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="logo-icon"><img src="/placeholder.svg?height=32&width=32" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Guides</a></li>
+              <li><a href="#">Support</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Cookie Policy</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>FAQs</h4>
+            <ul>
+              <li><a href="#faq-account">Account Questions</a></li>
+              <li><a href="#faq-billing">Billing Questions</a></li>
+              <li><a href="#faq-features">Feature Questions</a></li>
+              <li><a href="#faq-support">Support Questions</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 RoyalFit. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/firebase-init.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>

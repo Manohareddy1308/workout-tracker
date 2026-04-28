@@ -1,0 +1,217 @@
+/* Tracker Header */
+.tracker-header {
+  padding: var(--spacing-8) 0;
+}
+
+.tracker-header-content {
+  text-align: center;
+  padding: var(--spacing-8);
+}
+
+.tracker-header-content h1 {
+  margin-bottom: var(--spacing-2);
+}
+
+.tracker-header-content p {
+  color: var(--color-gray-300);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Tracker Content */
+.tracker-content {
+  padding: var(--spacing-8) 0;
+}
+
+.tracker-grid {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: var(--spacing-6);
+}
+
+.tracker-form {
+  padding: var(--spacing-6);
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-6);
+}
+
+.form-header h2 {
+  margin-bottom: 0;
+}
+
+.date-picker {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.date-picker input {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  color: var(--color-white);
+  padding: var(--spacing-2);
+}
+
+.exercises-container {
+  margin-top: var(--spacing-6);
+}
+
+.exercises-container h3 {
+  margin-bottom: var(--spacing-4);
+}
+
+.exercise-item {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-4);
+  margin-bottom: var(--spacing-4);
+}
+
+.exercise-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-4);
+}
+
+.exercise-header .form-group {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.sets-container {
+  margin-left: var(--spacing-4);
+}
+
+.set-item {
+  margin-bottom: var(--spacing-3);
+}
+
+.set-inputs {
+  display: flex;
+  gap: var(--spacing-3);
+  align-items: flex-end;
+}
+
+.set-inputs .form-group {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.add-set {
+  margin-bottom: var(--spacing-4);
+}
+
+.form-actions {
+  display: flex;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-6);
+}
+
+/* Tracker Sidebar */
+.tracker-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.recent-exercises,
+.workout-templates {
+  padding: var(--spacing-4);
+}
+
+.recent-exercises h3,
+.workout-templates h3 {
+  margin-bottom: var(--spacing-3);
+  font-size: var(--font-size-lg);
+}
+
+.exercise-list,
+.template-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.exercise-list li button,
+.template-list li button {
+  width: 100%;
+  text-align: left;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-radius: var(--border-radius-md);
+  color: var(--color-white);
+  padding: var(--spacing-2) var(--spacing-3);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.exercise-list li button:hover,
+.template-list li button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.workout-templates .btn-text {
+  margin-top: var(--spacing-3);
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+  .tracker-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tracker-sidebar {
+    margin-top: var(--spacing-6);
+  }
+}
+
+@media (max-width: 768px) {
+  .form-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+  }
+
+  .set-inputs {
+    flex-wrap: wrap;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 576px) {
+  .tracker-header {
+    padding: var(--spacing-6) 0;
+  }
+
+  .tracker-header-content {
+    padding: var(--spacing-4);
+  }
+
+  .tracker-content {
+    padding: var(--spacing-6) 0;
+  }
+
+  .tracker-form {
+    padding: var(--spacing-4);
+  }
+
+  .exercise-header {
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .exercise-header .btn-icon {
+    align-self: flex-end;
+  }
+}
+

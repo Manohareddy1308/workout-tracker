@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | RoyalFit</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/blog.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabf5GF9WiLkG2f1tWYxwvV4yMnXqa9Zg5iO3buz">
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">
+          <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="42" width="42" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </a>
+        <nav class="nav">
+          <button class="nav-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li class="auth-btn"><a href="signin.html" class="btn btn-secondary">Sign In</a></li>
+            <li class="auth-btn"><a href="signup.html" class="btn btn-primary">Sign Up</a></li>
+            <li class="user-menu-item" style="display: none;">
+              <div class="user-profile">
+                <div class="user-avatar"></div>
+                <span class="user-name"></span>
+                <div class="user-dropdown">
+                  <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                  <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                  <a href="#" id="sign-out-btn"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="blog-hero">
+      <div class="container">
+        <h1>Fitness <span class="accent">Insights</span></h1>
+        <p>Expert tips, workout guides, and the latest fitness trends</p>
+      </div>
+    </section>
+
+    <section class="blog-content">
+      <div class="container">
+        <div class="blog-grid">
+          <article class="blog-card glass-card">
+            <div class="blog-image">
+              <img data-src="/placeholder.svg?height=300&width=400" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3C/svg%3E" alt="Workout tips">
+            </div>
+            <div class="blog-details">
+              <div class="blog-category">Workout Tips</div>
+              <h2>10 Essential Exercises for Building Strength</h2>
+              <p>Learn the fundamental exercises that should be part of every strength training routine.</p>
+              <div class="blog-meta">
+                <span><i class="far fa-calendar"></i> March 15, 2024</span>
+                <span><i class="far fa-clock"></i> 5 min read</span>
+              </div>
+              <a href="#" class="btn btn-primary">Read More</a>
+            </div>
+          </article>
+
+          <article class="blog-card glass-card">
+            <div class="blog-image">
+              <img data-src="/placeholder.svg?height=300&width=400" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3C/svg%3E" alt="Nutrition tips">
+            </div>
+            <div class="blog-details">
+              <div class="blog-category">Nutrition</div>
+              <h2>Pre-Workout Nutrition Guide</h2>
+              <p>Discover the best foods to fuel your workouts and maximize performance.</p>
+              <div class="blog-meta">
+                <span><i class="far fa-calendar"></i> March 12, 2024</span>
+                <span><i class="far fa-clock"></i> 4 min read</span>
+              </div>
+              <a href="#" class="btn btn-primary">Read More</a>
+            </div>
+          </article>
+
+          <article class="blog-card glass-card">
+            <div class="blog-image">
+              <img data-src="/placeholder.svg?height=300&width=400" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3C/svg%3E" alt="Recovery tips">
+            </div>
+            <div class="blog-details">
+              <div class="blog-category">Recovery</div>
+              <h2>Post-Workout Recovery Strategies</h2>
+              <p>Essential tips for proper recovery and muscle repair after intense workouts.</p>
+              <div class="blog-meta">
+                <span><i class="far fa-calendar"></i> March 10, 2024</span>
+                <span><i class="far fa-clock"></i> 6 min read</span>
+              </div>
+              <a href="#" class="btn btn-primary">Read More</a>
+            </div>
+          </article>
+
+          <article class="blog-card glass-card">
+            <div class="blog-image">
+              <img data-src="/placeholder.svg?height=300&width=400" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3C/svg%3E" alt="Mindset tips">
+            </div>
+            <div class="blog-details">
+              <div class="blog-category">Mindset</div>
+              <h2>Building a Strong Fitness Mindset</h2>
+              <p>Learn how to develop the mental strength needed to achieve your fitness goals.</p>
+              <div class="blog-meta">
+                <span><i class="far fa-calendar"></i> March 8, 2024</span>
+                <span><i class="far fa-clock"></i> 7 min read</span>
+              </div>
+              <a href="#" class="btn btn-primary">Read More</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="blog-sidebar">
+          <div class="sidebar-widget glass-card">
+            <h3>Categories</h3>
+            <ul>
+              <li><a href="#">Workout Tips (12)</a></li>
+              <li><a href="#">Nutrition (8)</a></li>
+              <li><a href="#">Recovery (6)</a></li>
+              <li><a href="#">Mindset (9)</a></li>
+              <li><a href="#">Equipment (5)</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-widget glass-card">
+            <h3>Popular Posts</h3>
+            <ul>
+              <li>
+                <a href="#">The Ultimate HIIT Workout Guide</a>
+                <span class="post-date">March 5, 2024</span>
+              </li>
+              <li>
+                <a href="#">Protein Myths Debunked</a>
+                <span class="post-date">March 3, 2024</span>
+              </li>
+              <li>
+                <a href="#">Stretching for Better Performance</a>
+                <span class="post-date">March 1, 2024</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="sidebar-widget glass-card">
+            <h3>Newsletter</h3>
+            <p>Subscribe to get the latest fitness tips and articles delivered to your inbox.</p>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Enter your email">
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pagination">
+      <div class="container">
+        <div class="pagination-content">
+          <a href="#" class="btn btn-outline"><i class="fas fa-chevron-left"></i> Previous</a>
+          <div class="page-numbers">
+            <a href="#" class="active">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <span>...</span>
+            <a href="#">10</a>
+          </div>
+          <a href="#" class="btn btn-outline">Next <i class="fas fa-chevron-right"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="75" width="75" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="guides.html">Guides</a></li>
+              <li><a href="support.html">Support</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="terms-of-service.html">Terms of Service</a></li>
+              <li><a href="cookie-policy.html">Cookie Policy</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>FAQs</h4>
+            <ul>
+              <li><a href="faq-account.html">Account Questions</a></li>
+              <li><a href="faq-billing.html">Billing Questions</a></li>
+              <li><a href="faq-features.html">Feature Questions</a></li>
+              <li><a href="faq-support.html">Support Questions</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 RoyalFit. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/firebase-init.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/lazy-loading.js"></script>
+</body>
+</html> 

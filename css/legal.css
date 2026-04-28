@@ -1,0 +1,138 @@
+/* Legal Pages Styles */
+.legal-hero {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: white;
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.legal-hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.legal-hero .accent {
+  color: #ff4d4d;
+}
+
+.legal-hero p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.legal-content {
+  padding: 4rem 0;
+  background-color: #f8f9fa;
+}
+
+.legal-content .container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.legal-section {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.legal-section h2 {
+  color: #1a1a1a;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.legal-section h3 {
+  color: #333;
+  font-size: 1.4rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.legal-section p {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.legal-section ul {
+  list-style: none;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.legal-section ul li {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+  position: relative;
+}
+
+.legal-section ul li::before {
+  content: "•";
+  color: #ff4d4d;
+  font-weight: bold;
+  position: absolute;
+  left: -1.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .legal-hero {
+    padding: 3rem 0;
+  }
+
+  .legal-hero h1 {
+    font-size: 2rem;
+  }
+
+  .legal-hero p {
+    font-size: 1rem;
+  }
+
+  .legal-content {
+    padding: 3rem 0;
+  }
+
+  .legal-section {
+    padding: 1.5rem;
+  }
+
+  .legal-section h2 {
+    font-size: 1.6rem;
+  }
+
+  .legal-section h3 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .legal-hero {
+    padding: 2rem 0;
+  }
+
+  .legal-hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .legal-content {
+    padding: 2rem 0;
+  }
+
+  .legal-section {
+    padding: 1rem;
+  }
+
+  .legal-section h2 {
+    font-size: 1.4rem;
+  }
+
+  .legal-section h3 {
+    font-size: 1.1rem;
+  }
+} 

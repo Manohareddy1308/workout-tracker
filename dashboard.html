@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | RoyalFit</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="icon" type="image/png" href="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabf5GF9WiLkG2f1tWYxwvV4yMnXqa9Zg5iO3buz">
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="42" width="42" alt="RoyalFit Logo"></span>
+        <span class="logo-text">RoyalFit</span>
+      </a>
+      <nav class="nav">
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html" class="active">Dashboard</a></li>
+          <li><a href="tracker.html">Tracker</a></li>
+          <li><a href="nutrition.html">Nutrition</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li class="auth-btn"><a href="signin.html" class="btn btn-secondary">Sign In</a></li>
+          <li class="auth-btn"><a href="signup.html" class="btn btn-primary">Sign Up</a></li>
+          <li class="user-menu-item" style="display: none;">
+            <div class="user-profile">
+              <div class="user-avatar"></div>
+              <span class="user-name"></span>
+              <div class="user-dropdown">
+                <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                <a href="#" id="sign-out-btn"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="dashboard-header">
+    <div class="container">
+      <div class="welcome-card glass-card">
+        <div class="welcome-content">
+          <h1>Welcome back, <span class="accent" id="user-greeting">John</span></h1>
+          <p>Here's an overview of your fitness journey.</p>
+          <div class="quick-stats">
+            <div class="stat">
+              <span class="stat-value">12</span>
+              <span class="stat-label">Workouts This Month</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">3</span>
+              <span class="stat-label">Active Streaks</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">85%</span>
+              <span class="stat-label">Goal Progress</span>
+            </div>
+          </div>
+        </div>
+        <div class="welcome-action">
+          <a href="tracker.html" class="btn btn-primary">Log Today's Workout</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dashboard-content">
+    <div class="container">
+      <div class="dashboard-grid">
+        <div class="dashboard-card glass-card">
+          <div class="card-header">
+            <h2>Recent Workouts</h2>
+            <a href="workout-history.html" class="btn btn-text">View All</a>
+          </div>
+          <div class="recent-workouts">
+            <div class="workout-item">
+              <div class="workout-info">
+                <h3>Upper Body Strength</h3>
+                <p>April 1, 2025 • 45 minutes</p>
+              </div>
+              <div class="workout-stats">
+                <span>8 exercises</span>
+              </div>
+            </div>
+            <div class="workout-item">
+              <div class="workout-info">
+                <h3>Leg Day</h3>
+                <p>March 30, 2025 • 60 minutes</p>
+              </div>
+              <div class="workout-stats">
+                <span>6 exercises</span>
+              </div>
+            </div>
+            <div class="workout-item">
+              <div class="workout-info">
+                <h3>Cardio Session</h3>
+                <p>March 28, 2025 • 30 minutes</p>
+              </div>
+              <div class="workout-stats">
+                <span>4 exercises</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-card glass-card">
+          <div class="card-header">
+            <h2>Progress Overview</h2>
+            <div class="time-filter">
+              <button class="active">Week</button>
+              <button>Month</button>
+              <button>Year</button>
+            </div>
+          </div>
+          <div class="progress-chart">
+            <div class="chart-placeholder">
+              <p>Progress chart will be displayed here</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-card glass-card">
+          <div class="card-header">
+            <h2>Goals</h2>
+            <a href="add-goal.html" class="btn btn-text">Add Goal</a>
+          </div>
+          <div class="goals-list">
+            <div class="goal-item">
+              <div class="goal-info">
+                <h3>Bench Press 225 lbs</h3>
+                <div class="progress-bar">
+                  <div class="progress" style="width: 75%"></div>
+                </div>
+              </div>
+              <div class="goal-progress">75%</div>
+            </div>
+            <div class="goal-item">
+              <div class="goal-info">
+                <h3>Run 5K under 25 minutes</h3>
+                <div class="progress-bar">
+                  <div class="progress" style="width: 60%"></div>
+                </div>
+              </div>
+              <div class="goal-progress">60%</div>
+            </div>
+            <div class="goal-item">
+              <div class="goal-info">
+                <h3>Complete 20 workouts this month</h3>
+                <div class="progress-bar">
+                  <div class="progress" style="width: 40%"></div>
+                </div>
+              </div>
+              <div class="goal-progress">40%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-card glass-card">
+          <div class="card-header">
+            <h2>Upcoming Workouts</h2>
+            <a href="schedule.html" class="btn btn-text">Schedule</a>
+          </div>
+          <div class="upcoming-workouts">
+            <div class="workout-item">
+              <div class="workout-date">
+                <span class="day">4</span>
+                <span class="month">APR</span>
+              </div>
+              <div class="workout-info">
+                <h3>Core & Abs</h3>
+                <p>9:00 AM • 30 minutes</p>
+              </div>
+            </div>
+            <div class="workout-item">
+              <div class="workout-date">
+                <span class="day">6</span>
+                <span class="month">APR</span>
+              </div>
+              <div class="workout-info">
+                <h3>Full Body HIIT</h3>
+                <p>10:30 AM • 45 minutes</p>
+              </div>
+            </div>
+            <div class="workout-item">
+              <div class="workout-date">
+                <span class="day">8</span>
+                <span class="month">APR</span>
+              </div>
+              <div class="workout-info">
+                <h3>Upper Body Focus</h3>
+                <p>6:00 PM • 60 minutes</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="75" width="75" alt="RoyalFit Logo"></span>
+        <span class="logo-text">RoyalFit</span>
+      </div>
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="guides.html">Guides</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-of-service.html">Terms of Service</a></li>
+            <li><a href="cookie-policy.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="faq.html">FAQs</a></li>
+            <li><a href="support.html">Support Center</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 RoyalFit. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/firebase-init.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/nav.js"></script>
+</body>
+</html>
+

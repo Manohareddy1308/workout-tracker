@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | RoyalFit</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabf5GF9WiLkG2f1tWYxwvV4yMnXqa9Zg5iO3buz">
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">
+          <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="42" width="42" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </a>
+        <nav class="nav">
+          <button class="nav-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li class="auth-btn"><a href="signin.html" class="btn btn-secondary">Sign In</a></li>
+            <li class="auth-btn"><a href="signup.html" class="btn btn-primary">Sign Up</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>About <span class="accent">RoyalFit</span></h1>
+        <p>Learn more about our mission, vision, and the team behind RoyalFit.</p>
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container">
+        <div class="content-block glass-card">
+          <h2>Our Mission</h2>
+          <p>At RoyalFit, our mission is to empower individuals to take control of their fitness journey by providing them with the tools they need to track, analyze, and improve their workouts. We believe that everyone deserves to train like royalty, with access to premium fitness tracking tools that were once only available to elite athletes.</p>
+          <p>We're committed to making fitness tracking accessible, intuitive, and enjoyable for everyone, regardless of their fitness level or experience.</p>
+        </div>
+
+        <div class="content-block glass-card">
+          <h2>Our Story</h2>
+          <p>RoyalFit was founded in 2023 by a group of fitness enthusiasts who were frustrated with the limitations of existing workout tracking apps. They wanted a solution that combined comprehensive tracking capabilities with an intuitive, user-friendly interface.</p>
+          <p>What started as a passion project quickly grew into a full-fledged platform used by thousands of fitness enthusiasts around the world. Today, RoyalFit continues to evolve based on user feedback and the latest fitness research, always striving to provide the best possible experience for our users.</p>
+        </div>
+
+        <div class="content-block glass-card">
+          <h2>Our Team</h2>
+          <div class="team-grid">
+            <div class="team-member">
+              <div class="member-image">
+                <img data-src="/placeholder.svg?height=200&width=200" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3C/svg%3E" alt="Team Member">
+              </div>
+              <h3>MANOHAR</h3>
+              <p class="member-role">CEO & Co-Founder</p>
+              <p>Fitness enthusiast with 10+ years of experience in the tech industry.</p>
+            </div>
+            <div class="team-member">
+              <div class="member-image">
+                <img data-src="/placeholder.svg?height=200&width=200" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3C/svg%3E" alt="Team Member">
+              </div>
+              <h3>PARDHU</h3>
+              <p class="member-role">CTO & Co-Founder</p>
+              <p>Former personal trainer with a passion for technology and fitness innovation.</p>
+            </div>
+            <div class="team-member">
+              <div class="member-image">
+                <img data-src="/placeholder.svg?height=200&width=200" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3C/svg%3E" alt="Team Member">
+              </div>
+              <h3>PAVAN</h3>
+              <p class="member-role">Head of Marketing</p>
+              <p>Digital marketing expert with a background in health and wellness.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-block glass-card">
+          <h2>Our Values</h2>
+          <div class="values-grid">
+            <div class="value-item">
+              <div class="value-icon"><i class="fas fa-heart"></i></div>
+              <h3>Passion</h3>
+              <p>We're passionate about fitness and technology, and we bring that enthusiasm to everything we do.</p>
+            </div>
+            <div class="value-item">
+              <div class="value-icon"><i class="fas fa-users"></i></div>
+              <h3>Community</h3>
+              <p>We believe in the power of community to motivate and inspire people on their fitness journey.</p>
+            </div>
+            <div class="value-item">
+              <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
+              <h3>Innovation</h3>
+              <p>We're constantly looking for new ways to improve our platform and provide more value to our users.</p>
+            </div>
+            <div class="value-item">
+              <div class="value-icon"><i class="fas fa-lock"></i></div>
+              <h3>Privacy</h3>
+              <p>We respect our users' privacy and are committed to protecting their personal data.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-content glass-card">
+          <h2>Join the RoyalFit Community</h2>
+          <p>Start your fitness journey with RoyalFit today and experience the royal treatment.</p>
+          <a href="signup.html" class="btn btn-primary btn-large">Get Started</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="logo-icon"><img src="https://sse8tai65f.ufs.sh/f/xh6aDGVIZabflc95uR7mAQoRKB09YqF5OhNgukPfSerZHEL7" height="75" width="75" alt="RoyalFit Logo"></span>
+          <span class="logo-text">RoyalFit</span>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="guides.html">Guides</a></li>
+              <li><a href="support.html">Support</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="terms-of-service.html">Terms of Service</a></li>
+              <li><a href="cookie-policy.html">Cookie Policy</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>FAQs</h4>
+            <ul>
+              <li><a href="faq-account.html">Account Questions</a></li>
+              <li><a href="faq-billing.html">Billing Questions</a></li>
+              <li><a href="faq-features.html">Feature Questions</a></li>
+              <li><a href="faq-support.html">Support Questions</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 RoyalFit. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/firebase-auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/lazy-loading.js"></script>
+</body>
+</html>
